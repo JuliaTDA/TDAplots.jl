@@ -23,6 +23,7 @@ makedocs(;
     ),
     pages = [
         "Home" => "index.md",
+        "Does this crossing connect?" => "examples/crossing.md",
         "Mapper tutorial" => "mapper.md",
         "Layouts and interpretation" => "layouts.md",
         "Persistence and ToMATo" => "persistence.md",

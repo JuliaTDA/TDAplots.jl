@@ -4,8 +4,18 @@ A useful topology picture should let you ask where its shapes came from. `TDAplo
 
 `using TDAplots` re-exports TDAmapper and MetricSpaces. Plotting still requires a separately loaded Makie backend. ToMATo and TDAPersistenceDiagrams examples import their own APIs explicitly.
 
+## Does this crossing connect?
+
+![A linked Mapper explorer. The graph separates the two strands, while the projected observations cross. The selection highlights members of one strand.](assets/crossing.png)
+
+The graph on the left has two components. The scatter on the right makes the
+strands look as though they meet. The [crossing example](examples/crossing.md)
+shows how to choose the coordinates for each view and recover the selected node's
+original observations.
+
 | Start here | What you will learn |
 | :--- | :--- |
+| [Does this crossing connect?](examples/crossing.md) | Inspect the same 3D data through a node layout and a linked projection |
 | [Mapper tutorial](mapper.md) | Build a circle example, colour nodes, select members and export figures |
 | [Layouts and interpretation](layouts.md) | Distinguish graph topology from centroid geometry and use custom layouts |
 | [Persistence and ToMATo](persistence.md) | Read diagrams, barcodes and mode prominences without mixing conventions |

@@ -18,6 +18,11 @@ A layout changes node coordinates, not the Mapper graph, cover memberships, or n
 
 Graph layouts are useful for inspecting branches, loops and connected components. Their lengths, rotations and spacing are drawing choices. Centroid layouts retain information about where subsets lie in the cloud, but averaging can move a centroid away from the observed manifold. Manifold embeddings can emphasize local structure while distorting global distances.
 
+In the [crossing example](examples/crossing.md), a Ball Mapper computed in 3D
+keeps two components even where the 2D scatter puts their observations on top
+of each other. Use the linked selection to see which observations each node
+represents.
+
 Despite its name, `layout_landmarks` computes **member centroids**. For Ball Mapper they need not coincide with the sampled landmark points. No dimension reduction is fitted: it takes the first `min(dim, ambient_dimension)` centroid coordinates, requiring an effective dimension of two or three.
 
 ## Use an explicit layout

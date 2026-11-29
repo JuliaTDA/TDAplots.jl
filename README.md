@@ -5,6 +5,12 @@
 
 Visualization for [JuliaTDA](https://github.com/JuliaTDA), built on Makie. Plot Mapper graphs, inspect which observations belong to a node, compare geometric and graph layouts, and draw persistence diagrams, barcodes and ToMATo results. `using TDAplots` re-exports TDAmapper and MetricSpaces; load a Makie backend separately.
 
+![Two disconnected paths in the Mapper graph, with members of one node highlighted at the crossing of the projected observations.](docs/src/assets/crossing.png)
+
+Two strands appear to cross in a projection. Select a node in the
+[crossing example](docs/src/examples/crossing.md) to find which strand supplies
+its observations and see how the original 3D geometry determines the graph.
+
 ## Installation
 
 These ecosystem packages are currently unregistered. Resolve the required sources together, then add a backend compatible with Makie 0.23:
