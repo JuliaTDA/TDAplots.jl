@@ -4,7 +4,16 @@ using ToMATo
 
 DocMeta.setdocmeta!(TDAplots, :DocTestSetup, :(using TDAplots); recursive = true)
 
+include("site.jl")
+
+repo = "github.com/JuliaTDA/TDAplots.jl"
+branch = "main"
+publish = get(ENV, "JULIATDA_DOCS_DEPLOY", "false") == "true"
+previews = false
+format = julia_tda_format(repo, branch, "Plot persistence and density modes, and use linked Mapper views to trace a graph back to your data."; publish, previews)
+
 makedocs(;
+    root=@__DIR__,
     modules = [TDAplots],
     sitename = "TDAplots.jl",
     authors = "G. Vituri and contributors",
@@ -15,12 +24,7 @@ makedocs(;
     doctest = false,
     checkdocs = :none,
     warnonly = [:cross_references, :docs_block],
-    format = Documenter.HTML(;
-        prettyurls = get(ENV, "CI", "false") == "true",
-        canonical = "https://JuliaTDA.github.io/TDAplots.jl",
-        edit_link = "main",
-        assets = String[],
-    ),
+    format,
     pages = [
         "Home" => "index.md",
         "Does this crossing connect?" => "examples/crossing.md",
@@ -32,9 +36,9 @@ makedocs(;
     ],
 )
 
-if get(ENV, "JULIATDA_DOCS_DEPLOY", "false") == "true"
-    deploydocs(;
-        repo = "github.com/JuliaTDA/TDAplots.jl",
-        devbranch = "main",
-    )
+build = joinpath(@__DIR__, "build")
+finish_julia_tda_docs(build)
+
+if format.deploy_decision.all_ok
+    DocumenterVitepress.deploydocs(; root=@__DIR__, repo, target=build, devbranch=branch, push_preview=previews)
 end

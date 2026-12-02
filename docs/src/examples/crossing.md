@@ -9,7 +9,7 @@ node that sits at the apparent crossing.
 
 ## Keep the metric and the projection separate
 
-In the [complete Julia example](crossing.jl), both strands have 41 points.
+In the [complete Julia example](https://github.com/JuliaTDA/TDAplots.jl/blob/main/docs/src/examples/crossing.jl), both strands have 41 points.
 Five landmark indices are selected on each strand. The Ball Mapper radius
 is 0.41 in the original 3D units, and the strands sit 1.6 units apart in
 height. The graph is computed in that geometry.

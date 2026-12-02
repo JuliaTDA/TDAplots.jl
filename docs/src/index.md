@@ -1,4 +1,11 @@
-# TDAplots.jl
+```@raw html
+---
+layout: home
+title: "TDAplots.jl"
+description: "Plot persistence and density modes, and use linked Mapper views to trace a graph back to your data."
+landing: {"heading": "See what topology summarizes", "summary": "Plot persistence and density modes, and use linked Mapper views to trace a graph back to your data.", "actions": [{"text": "Start the guide", "link": "/mapper.html"}, {"text": "API reference", "link": "/api.html"}], "figure": {"text": "Does this crossing connect?", "link": "/examples/crossing.html", "alt": "The Mapper graph separates two strands while their projected observations appear to cross."}, "guides": [{"text": "Mapper explorer", "link": "/mapper.html", "detail": "Build a linked view and inspect the observations behind a node."}, {"text": "Layouts", "link": "/layouts.html", "detail": "Choose what graph coordinates represent."}, {"text": "Persistence and ToMATo", "link": "/persistence.html", "detail": "Read diagrams, barcodes and mode prominences."}]}
+---
+```
 
 A useful topology picture should let you ask where its shapes came from. `TDAplots.jl` turns a Mapper graph into a view of overlapping subsets, links nodes back to their observations, and supplies persistence and density-mode plots for the rest of the JuliaTDA workflow.
 
@@ -6,7 +13,6 @@ A useful topology picture should let you ask where its shapes came from. `TDAplo
 
 ## Does this crossing connect?
 
-![A linked Mapper explorer. The graph separates the two strands, while the projected observations cross. The selection highlights members of one strand.](assets/crossing.png)
 
 The graph on the left has two components. The scatter on the right makes the
 strands look as though they meet. The [crossing example](examples/crossing.md)

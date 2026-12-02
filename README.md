@@ -82,6 +82,6 @@ julia --project=docs docs/setup.jl
 julia --project=docs docs/make.jl
 ```
 
-Open `docs/build/index.html`. The default build is local; `JULIATDA_DOCS_DEPLOY=true` explicitly enables the deployment step. In a configured development environment, run package tests with `julia --project=. -e 'using Pkg; Pkg.test()'`.
+Serve the generated site with `python3 -m http.server --directory docs/build/1`. The default build is local; `JULIATDA_DOCS_DEPLOY=true` explicitly enables the deployment step. In a configured development environment, run package tests with `julia --project=. -e 'using Pkg; Pkg.test()'`.
 
 MIT license.
