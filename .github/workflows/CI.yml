@@ -21,13 +21,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version:
-          - '1.9'      # minimum supported
-          - '1'        # latest stable 1.x
-        os:
-          - ubuntu-latest
-        arch:
-          - x64
+        include:
+          # Julia 1.9's libopenlibm fails to load with glibc 2.41 and newer.
+          - version: '1.9'
+            os: ubuntu-24.04
+            arch: x64
+          - version: '1'
+            os: ubuntu-latest
+            arch: x64
     steps:
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
@@ -35,34 +36,21 @@ jobs:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
       - uses: julia-actions/cache@v2
-      # The committed Manifest.toml pins the sibling packages (MetricSpaces,
-      # TDAmapper, TDAPersistenceDiagrams) to local `../*.jl` checkouts that do not
-      # exist in an isolated CI checkout, so drop it and resolve fresh: the
-      # unregistered siblings, including TDAPersistenceDiagrams, are developed
-      # from their GitHub URLs. ToMATo is also needed by the test environment.
-      - name: Develop unregistered ecosystem packages
+      # Keep the unregistered test dependency ToMATo in the parent environment
+      # so Pkg can include it when it resolves TDAplots' test dependencies.
+      - name: Test with unregistered ecosystem packages
+        shell: julia --startup-file=no {0}
         run: |
-          rm -f Manifest.toml
-          julia --project=. -e '
-            using Pkg, TOML
-            project = read("Project.toml", String)
-            Pkg.develop([
-              PackageSpec(url = "https://github.com/JuliaTDA/MetricSpaces.jl"),
-              PackageSpec(url = "https://github.com/JuliaTDA/TDAmapper.jl"),
-              PackageSpec(url = "https://github.com/JuliaTDA/ToMATo.jl"),
-              PackageSpec(url = "https://github.com/JuliaTDA/PersistenceDiagrams.jl"),
-            ])
-            Pkg.instantiate()
-            # Preserve the unregistered test dependency in the test manifest,
-            # without promoting it into the package's runtime dependencies.
-            manifest = TOML.parsefile("Manifest.toml")
-            delete!(manifest["deps"], "TDAplots")
-            open("test/Manifest.toml", "w") do io
-              TOML.print(io, manifest)
-            end
-            write("Project.toml", project)'
-      - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-runtest@v1
+          using Pkg
+          Pkg.activate(; temp=true)
+          Pkg.develop([
+            PackageSpec(url = "https://github.com/JuliaTDA/MetricSpaces.jl"),
+            PackageSpec(url = "https://github.com/JuliaTDA/TDAmapper.jl"),
+            PackageSpec(url = "https://github.com/JuliaTDA/ToMATo.jl"),
+            PackageSpec(url = "https://github.com/JuliaTDA/PersistenceDiagrams.jl"),
+            PackageSpec(path = pwd()),
+          ])
+          Pkg.test("TDAplots"; coverage=true)
       - uses: julia-actions/julia-processcoverage@v1
       - uses: codecov/codecov-action@v4
         with:
