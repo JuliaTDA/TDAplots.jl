@@ -9,7 +9,7 @@ using TDAPersistenceDiagrams
 using Graphs: edges, ne
 using Chain
 using StatsBase: mean
-using MetricSpaces: EuclideanSpace, as_matrix
+using MetricSpaces: EuclideanSpace, as_matrix, simplices
 
 export @chain
 
@@ -22,6 +22,9 @@ export rescale,
     metricspace_plot,
     mapper_plot,
     node_colors
+
+include("simplicial_plots.jl")
+export simplicial_plot, simplicial_plot!
 
 include("explorer.jl")
 export mapper_explorer,

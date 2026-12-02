@@ -9,6 +9,21 @@ using Makie: Point, Figure, Observable, to_value
 
 Aqua.test_all(TDAplots)
 
+@testset "Plot explicit simplicial complexes" begin
+    cover = [[1, 2], [2, 3], [1, 3]]
+    X = EuclideanSpace(collect(1.:3.))
+    K = Nerves.make_graph(X, cover, Nerves.SimplicialNerve())
+    positions = [0. 1. .5; 0. 0. 1.]
+    @test simplicial_plot(K, positions; highlight=[(3, 1), (1, 2)]) isa Figure
+    @test simplicial_plot(nerve_2d(cover), positions; star=1) isa Figure
+    @test_throws ArgumentError simplicial_plot(K, positions; star=4)
+    @test_throws ArgumentError simplicial_plot(K, positions; highlight=[(1, 1)])
+    C = Tuple{Vararg{Int}}[(1,), (3,), (9,), (1, 3), (1, 9), (3, 9), (1, 3, 9)]
+    coordinates = Dict(1 => (0., 0., 0.), 3 => (1., 0., 0.), 9 => (0., 1., 0.))
+    @test simplicial_plot(C, coordinates; dimensions=(0, 2)) isa Figure
+    @test simplicial_plot(Tuple{Vararg{Int}}[], positions) isa Figure
+end
+
 @testset "TDAplots.jl" begin
     @testset "rescale" begin
         @test rescale([1.0, 2.0, 3.0]) ≈ [0.0, 0.5, 1.0]

@@ -19,6 +19,12 @@ StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 TDAmapper = "90314d98-8742-41ec-badb-bb392eb26b11"
 UMAP = "c4f8c510-2410-5be4-91d7-4fbaeb39457e"
 
+[weakdeps]
+MultiparameterPersistence = "7549c581-73e9-4ea7-bfa2-841382f003ce"
+
+[extensions]
+TDAplotsMultiparameterPersistenceExt = "MultiparameterPersistence"
+
 [compat]
 Aqua = "0.8"
 CairoMakie = "0.14"
@@ -28,7 +34,8 @@ Colors = "0.12, 0.13"
 Graphs = "1.8"
 Makie = "0.23"
 ManifoldLearning = "0.9"
-MetricSpaces = "0.2"
+MetricSpaces = "0.2.1"
+MultiparameterPersistence = "0.1.1"
 MultivariateStats = "0.9, 0.10"
 NetworkLayout = "0.4"
 TDAPersistenceDiagrams = "0.1"

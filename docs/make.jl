@@ -30,6 +30,7 @@ makedocs(;
         "Does this crossing connect?" => "examples/crossing.md",
         "Mapper tutorial" => "mapper.md",
         "Layouts and interpretation" => "layouts.md",
+        "Simplicial complexes" => "simplicial.md",
         "Persistence and ToMATo" => "persistence.md",
         "Practical guide" => "practical.md",
         "API reference" => "api.md",
